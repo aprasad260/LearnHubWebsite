@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnHub — Online Learning Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --card: #1a1a26;
+    --border: #2a2a3d;
+    --accent: #6c63ff;
+    --accent2: #ff6584;
+    --accent3: #43e97b;
+    --text: #f0f0f8;
+    --muted: #8888aa;
+    --tag-bg: #1e1e30;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* BG mesh */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(108,99,255,0.12) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -200px; right: -200px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(255,101,132,0.09) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.5rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.9rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); }
+  .nav-right { display: flex; gap: 0.75rem; align-items: center; }
+  .btn {
+    padding: 0.5rem 1.25rem; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-weight: 500;
+    font-size: 0.875rem; cursor: pointer; border: none;
+    transition: all 0.2s; text-decoration: none;
+  }
+  .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+  .btn-ghost:hover { color: var(--text); border-color: var(--accent); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #8b5cf6);
+    color: #fff;
+  }
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 4px 20px rgba(108,99,255,0.4); }
+
+  /* HERO */
+  .hero {
+    position: relative; z-index: 1;
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    max-width: 860px; margin: 0 auto;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(108,99,255,0.1); border: 1px solid rgba(108,99,255,0.3);
+    color: #a89dff; padding: 0.35rem 1rem; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 500; margin-bottom: 1.5rem;
+    animation: fadeSlideDown 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800; line-height: 1.1;
+    animation: fadeSlideDown 0.6s 0.1s ease both;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    color: var(--muted); font-size: 1.1rem; margin: 1.25rem auto;
+    max-width: 560px; line-height: 1.7;
+    animation: fadeSlideDown 0.6s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeSlideDown 0.6s 0.3s ease both;
+  }
+  .hero-actions .btn { padding: 0.75rem 2rem; font-size: 1rem; border-radius: 10px; }
+
+  /* SEARCH */
+  .search-bar {
+    position: relative; z-index: 1;
+    max-width: 640px; margin: 2.5rem auto 0;
+    animation: fadeSlideDown 0.6s 0.4s ease both;
+  }
+  .search-bar input {
+    width: 100%;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1rem 1rem 1rem 3.25rem;
+    color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .search-bar input:focus { border-color: var(--accent); }
+  .search-bar input::placeholder { color: var(--muted); }
+  .search-bar .search-icon {
+    position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+    color: var(--muted);
+  }
+  .search-bar button {
+    position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%);
+  }
+
+  /* STATS */
+  .stats {
+    position: relative; z-index: 1;
+    display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+    padding: 2.5rem 2rem; border-bottom: 1px solid var(--border);
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .stat-label { color: var(--muted); font-size: 0.85rem; margin-top: 0.25rem; }
+
+  /* SECTION */
+  .section {
+    position: relative; z-index: 1;
+    max-width: 1200px; margin: 0 auto;
+    padding: 3.5rem 2rem;
+  }
+  .section-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 2rem;
+  }
+  .section-header h2 {
+    font-family: 'Syne', sans-serif; font-size: 1.75rem; font-weight: 700;
+  }
+  .section-header a { color: var(--accent); font-size: 0.875rem; text-decoration: none; }
+  .section-header a:hover { text-decoration: underline; }
+
+  /* CATEGORY TABS */
+  .category-tabs {
+    display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem;
+  }
+  .tab {
+    padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.85rem;
+    cursor: pointer; border: 1px solid var(--border);
+    background: transparent; color: var(--muted);
+    transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .tab:hover, .tab.active {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+
+  /* COURSE GRID */
+  .course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .course-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    transition: all 0.3s; cursor: pointer;
+    animation: fadeIn 0.5s ease both;
+  }
+  .course-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(108,99,255,0.2);
+  }
+  .course-thumb {
+    height: 180px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem;
+  }
+  .course-thumb-overlay {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.3);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .course-card:hover .course-thumb-overlay { opacity: 1; }
+  .play-btn {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--accent); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 1.1rem; transition: transform 0.2s;
+  }
+  .play-btn:hover { transform: scale(1.1); }
+  .course-body { padding: 1.25rem; }
+  .course-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+  .tag {
+    background: var(--tag-bg); color: var(--muted);
+    padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem;
+  }
+  .tag.free { background: rgba(67,233,123,0.1); color: var(--accent3); }
+  .tag.hot { background: rgba(255,101,132,0.1); color: var(--accent2); }
+  .course-title {
+    font-family: 'Syne', sans-serif; font-weight: 600;
+    font-size: 1.05rem; line-height: 1.4; margin-bottom: 0.5rem;
+  }
+  .course-desc { color: var(--muted); font-size: 0.85rem; line-height: 1.6; margin-bottom: 1rem; }
+  .course-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 1rem; border-top: 1px solid var(--border);
+    font-size: 0.8rem; color: var(--muted);
+  }
+  .course-meta span { display: flex; align-items: center; gap: 0.3rem; }
+  .stars { color: #fbbf24; }
+  .btn-enroll {
+    width: 100%; margin-top: 1rem; padding: 0.6rem;
+    border-radius: 8px; border: none; cursor: pointer;
+    background: rgba(108,99,255,0.1); color: var(--accent);
+    border: 1px solid rgba(108,99,255,0.3);
+    font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500;
+    transition: all 0.2s;
+  }
+  .btn-enroll:hover {
+    background: var(--accent); color: #fff;
+  }
+
+  /* RESOURCE SECTION */
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+  .resource-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.25rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+    transition: all 0.25s; text-decoration: none; color: inherit;
+  }
+  .resource-card:hover {
+    border-color: var(--accent); transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(108,99,255,0.15);
+  }
+  .resource-icon {
+    width: 46px; height: 46px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .resource-info h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .resource-info p { color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
+  .resource-link {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    color: var(--accent); font-size: 0.8rem; margin-top: 0.5rem;
+    text-decoration: none;
+  }
+  .resource-link:hover { text-decoration: underline; }
+
+  /* ROADMAP */
+  .roadmap {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 2rem;
+  }
+  .roadmap-steps {
+    display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem;
+  }
+  .step {
+    flex: 1; min-width: 200px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem;
+    position: relative;
+  }
+  .step-num {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), #8b5cf6);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem;
+    color: #fff; margin-bottom: 0.75rem;
+  }
+  .step h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .step p { color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
+  .step-topics { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+  .topic-chip {
+    background: var(--tag-bg); color: var(--muted);
+    padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.72rem;
+  }
+
+  /* YOUTUBE SECTION */
+  .yt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+  .yt-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+    transition: all 0.25s; text-decoration: none; color: inherit;
+    display: block;
+  }
+  .yt-card:hover {
+    border-color: #ff0000; transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(255,0,0,0.15);
+  }
+  .yt-thumb {
+    height: 160px; background: linear-gradient(135deg, #1a1a2e, #16213e);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; font-size: 2.5rem;
+  }
+  .yt-play {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.4); opacity: 0; transition: opacity 0.2s;
+  }
+  .yt-card:hover .yt-play { opacity: 1; }
+  .yt-play i { color: #ff0000; font-size: 2.5rem; }
+  .yt-info { padding: 1rem; }
+  .yt-channel { color: var(--muted); font-size: 0.78rem; margin-bottom: 0.4rem; }
+  .yt-title { font-size: 0.9rem; font-weight: 500; line-height: 1.4; }
+  .yt-meta { color: var(--muted); font-size: 0.75rem; margin-top: 0.5rem; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(0,0,0,0.75); backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center; padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; width: 100%; max-width: 680px;
+    max-height: 85vh; overflow-y: auto;
+    animation: modalIn 0.3s ease both;
+  }
+  .modal-header {
+    padding: 1.5rem; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: start;
+  }
+  .modal-title { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; }
+  .modal-close {
+    background: none; border: none; color: var(--muted);
+    font-size: 1.25rem; cursor: pointer; padding: 0.25rem;
+  }
+  .modal-close:hover { color: var(--text); }
+  .modal-body { padding: 1.5rem; }
+  .modal-thumb {
+    height: 220px; border-radius: 12px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; margin-bottom: 1.5rem;
+  }
+  .modal-section { margin-bottom: 1.5rem; }
+  .modal-section h4 {
+    font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 600;
+    margin-bottom: 0.75rem; color: var(--accent);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .lesson-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .lesson-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.6rem 0.75rem; border-radius: 8px;
+    background: var(--surface); border: 1px solid var(--border);
+    font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
+    text-decoration: none; color: var(--text);
+  }
+  .lesson-item:hover { border-color: var(--accent); color: var(--accent); }
+  .lesson-icon { color: var(--accent); width: 16px; text-align: center; }
+  .lesson-duration { margin-left: auto; color: var(--muted); font-size: 0.78rem; }
+
+  /* FOOTER */
+  footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 2rem;
+    text-align: center; color: var(--muted); font-size: 0.85rem;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  .footer-links { display: flex; justify-content: center; gap: 2rem; margin-bottom: 1rem; flex-wrap: wrap; }
+
+  /* PROGRESS BAR */
+  .progress-bar { background: var(--border); border-radius: 4px; height: 4px; margin-top: 0.5rem; }
+  .progress-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+
+  /* NOTIFICATION */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 2000;
+    background: var(--card); border: 1px solid var(--accent);
+    border-radius: 12px; padding: 1rem 1.5rem;
+    display: none; align-items: center; gap: 0.75rem;
+    box-shadow: 0 8px 30px rgba(108,99,255,0.3);
+    animation: slideIn 0.3s ease;
+    max-width: 320px;
+  }
+  .toast.show { display: flex; }
+  .toast i { color: var(--accent3); }
+
+  /* ANIMATIONS */
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ENROLLED BADGE */
+  .enrolled-badge {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    background: rgba(67,233,123,0.1); color: var(--accent3);
+    border: 1px solid rgba(67,233,123,0.2);
+    padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero { padding: 3rem 1.5rem 2rem; }
+    .stats { gap: 1.5rem; }
+    .section { padding: 2rem 1rem; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">LearnHub</a>
+  <ul class="nav-links">
+    <li><a href="#courses" class="active">Courses</a></li>
+    <li><a href="#resources">Resources</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#videos">Videos</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn btn-ghost">Sign In</button>
+    <button class="btn btn-primary">Get Started</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge"><i class="fas fa-bolt"></i> Built for CS Students & Developers</div>
+  <h1>Learn to Code.<br><span>Build Real Projects.</span></h1>
+  <p>Curated courses, free resources, YouTube playlists, and a complete roadmap — everything you need to land your internship.</p>
+  <div class="hero-actions">
+    <button class="btn btn-primary" onclick="scrollTo('#courses')"><i class="fas fa-play"></i> &nbsp;Explore Courses</button>
+    <button class="btn btn-ghost" onclick="scrollTo('#roadmap')">View Roadmap →</button>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-bar" style="position:relative;z-index:1;max-width:640px;margin:0 auto 3rem;padding:0 2rem;">
+  <i class="fas fa-search search-icon"></i>
+  <input type="text" id="searchInput" placeholder="Search courses, topics, or technologies..." oninput="filterCourses()">
+  <button class="btn btn-primary" style="position:absolute;right:2.5rem;top:50%;transform:translateY(-50%);">Search</button>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Curated Courses</div></div>
+  <div class="stat"><div class="stat-num">100+</div><div class="stat-label">Free Resources</div></div>
+  <div class="stat"><div class="stat-num">30+</div><div class="stat-label">YouTube Playlists</div></div>
+  <div class="stat"><div class="stat-num">5K+</div><div class="stat-label">Students Learning</div></div>
+</div>
+
+<!-- COURSES -->
+<section class="section" id="courses">
+  <div class="section-header">
+    <h2>🎓 Featured Courses</h2>
+    <a href="#">View all →</a>
+  </div>
+
+  <div class="category-tabs">
+    <button class="tab active" onclick="filterTab(this, 'all')">All</button>
+    <button class="tab" onclick="filterTab(this, 'web')">Web Dev</button>
+    <button class="tab" onclick="filterTab(this, 'python')">Python</button>
+    <button class="tab" onclick="filterTab(this, 'data')">Data Science</button>
+    <button class="tab" onclick="filterTab(this, 'dsa')">DSA</button>
+    <button class="tab" onclick="filterTab(this, 'sql')">SQL & DB</button>
+  </div>
+
+  <div class="course-grid" id="courseGrid">
+    <!-- Cards injected by JS -->
+  </div>
+</section>
+
+<!-- FREE RESOURCES -->
+<section class="section" id="resources" style="background:linear-gradient(180deg, transparent, rgba(108,99,255,0.03), transparent);">
+  <div class="section-header">
+    <h2>📚 Free Learning Resources</h2>
+    <a href="#">View all →</a>
+  </div>
+  <div class="resource-grid">
+
+    <a class="resource-card" href="https://www.w3schools.com" target="_blank">
+      <div class="resource-icon" style="background:rgba(4,164,74,0.1);">🟢</div>
+      <div class="resource-info">
+        <h4>W3Schools</h4>
+        <p>HTML, CSS, JS, Python, SQL — beginner-friendly with live editors.</p>
+        <span class="resource-link">Visit site <i class="fas fa-arrow-up-right-from-square" style="font-size:0.7rem;"></i></span>
+      </div>
+    </a>
+
+    <a class="resource-card" href="https://developer.mozilla.org" target="_blank">
+      <div class="resource-icon" style="background:rgba(255,61,0,0.1);">🔶</div>
+      <div class="resource-info">
+        <h4>MDN Web Docs</h4>
+        <p>The gold standard reference for HTML, CSS & JavaScript by Mozilla.</p>
+        <span class="resource-link">Visit site <i class="fas fa-arrow-up-right-from-square" style="font-size:0.7rem;"></i></span>
+      </div>
+    </a>
+
+    <a class="resource-card" href="https://docs.python.org/3/" target="_blank">
+      <div class="resource-icon" style="background:rgba(55,118,171,0.1);">🐍</div>
+      <div class="resource-info">
+        <h4>Python Official Docs</h4>
+        <p>Complete Python 3 documentation — tutorials, library ref, and more.</p>
+        <span class="resource-link">Visit site <i class="fas fa-arrow-up-right-from-square" style="font-size:0.7rem;"></i></span>
+      </div>
+    </a>
+
+    <a class="resource-card" href="https://getbootstrap.com/docs/" target="_blank">
+      <div class="resource-icon" style="background:rgba(121,82,179,0.1);">🅱️</div>
+      <div class="resource-info">
+        <h4>Bootstrap Docs</h4>
+        <p>Official Bootstrap 5 docs — components, utilities, and layout system.</p>
+        <span class="resource-link">Visit site <i class="fas fa-arrow-up-right-from-square" style="font-size:0.7rem;"></i></span>
+      </div>
+    </a>
+
+    <a class="resource-card" href="https://leetcode.com" target="_blank">
+      <div class="resource-icon" style="background:rgba(255,161,22,0.1);">⚡</div>
+      <div class="resource-info">
+        <h4>LeetCode</h4>
+        <p>Practice DSA problems used in FAANG & top company interviews.</p>
+        <span class="resource-link">Visit site <i class="fas fa-arrow-up-right-from-square" style="font-size:0.7rem;"></i></span>
+      </div>
+    </a>
+
+    <a class="resource-card" href="https://www.geeksforgeeks.org" target="_blank">
+      <div class="resource-icon" style="background:rgba(14,157,88,0.1);">🌿</div>
+      <div class="resource-info">
+        <h4>GeeksforGeeks</h4>
+        <p>CS theory, coding problems, and interview prep for students.</p>
+        <span class="resource-link">Visit site <i class="fas fa-arrow-up-right-from-square" style="font-size:0.7rem;"></i></span>
+      </div>
+    </a>
+
+    <a class="resource-card" href="https://roadmap.sh" target="_blank">
+      <div class="resource-icon" style="background:rgba(236,72,153,0.1);">🗺️</div>
+      <div class="resource-info">
+        <h4>Roadmap.sh</h4>
+        <p>Developer roadmaps for frontend, backend, DevOps, and more.</p>
+        <span class="resource-link">Visit site <i class="fas fa-arrow-up-right-from-square" style="font-size:0.7rem;"></i></span>
+      </div>
+    </a>
+
+    <a class="resource-card" href="https://github.com" target="_blank">
+      <div class="resource-icon" style="background:rgba(255,255,255,0.05);">🐙</div>
+      <div class="resource-info">
+        <h4>GitHub</h4>
+        <p>Host your projects, explore open-source repos, and build your profile.</p>
+        <span class="resource-link">Visit site <i class="fas fa-arrow-up-right-from-square" style="font-size:0.7rem;"></i></span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="section" id="roadmap">
+  <div class="section-header">
+    <h2>🗺️ Full-Stack Web Dev Roadmap</h2>
+    <span style="color:var(--muted);font-size:0.85rem;">~6 months to internship-ready</span>
+  </div>
+  <div class="roadmap">
+    <p style="color:var(--muted);font-size:0.9rem;">Follow this step-by-step path based on your current skills (HTML/CSS/JS/Python/SQL already known ✅)</p>
+    <div class="roadmap-steps">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Strengthen Frontend</h4>
+        <p>Polish your HTML/CSS/JS skills with modern practices</p>
+        <div class="step-topics">
+          <span class="topic-chip">Flexbox & Grid</span>
+          <span class="topic-chip">Responsive Design</span>
+          <span class="topic-chip">Bootstrap ✅</span>
+          <span class="topic-chip">DOM Manipulation</span>
+          <span class="topic-chip">Fetch API</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:70%"></div></div>
+        <p style="font-size:0.75rem;color:var(--muted);margin-top:0.4rem;">~3 weeks</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Backend with Python</h4>
+        <p>Build REST APIs and server-side logic using your Python skills</p>
+        <div class="step-topics">
+          <span class="topic-chip">Flask or FastAPI</span>
+          <span class="topic-chip">REST APIs</span>
+          <span class="topic-chip">JSON</span>
+          <span class="topic-chip">Auth (JWT)</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:40%"></div></div>
+        <p style="font-size:0.75rem;color:var(--muted);margin-top:0.4rem;">~4 weeks</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Database & SQL</h4>
+        <p>Connect your backend to databases using SQL knowledge</p>
+        <div class="step-topics">
+          <span class="topic-chip">SQL ✅</span>
+          <span class="topic-chip">PostgreSQL</span>
+          <span class="topic-chip">SQLAlchemy ORM</span>
+          <span class="topic-chip">MongoDB basics</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:55%"></div></div>
+        <p style="font-size:0.75rem;color:var(--muted);margin-top:0.4rem;">~2 weeks</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>React Frontend</h4>
+        <p>Build dynamic UIs with the most in-demand frontend framework</p>
+        <div class="step-topics">
+          <span class="topic-chip">Components</span>
+          <span class="topic-chip">useState/useEffect</span>
+          <span class="topic-chip">React Router</span>
+          <span class="topic-chip">Axios</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:20%"></div></div>
+        <p style="font-size:0.75rem;color:var(--muted);margin-top:0.4rem;">~5 weeks</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <h4>Deploy & Git</h4>
+        <p>Put your project live and show it to recruiters</p>
+        <div class="step-topics">
+          <span class="topic-chip">Git ✅</span>
+          <span class="topic-chip">GitHub ✅</span>
+          <span class="topic-chip">Vercel</span>
+          <span class="topic-chip">Render</span>
+          <span class="topic-chip">CI/CD basics</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:50%"></div></div>
+        <p style="font-size:0.75rem;color:var(--muted);margin-top:0.4rem;">~1 week</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- YOUTUBE -->
+<section class="section" id="videos">
+  <div class="section-header">
+    <h2>▶️ Top YouTube Playlists</h2>
+    <a href="https://www.youtube.com" target="_blank">Browse more →</a>
+  </div>
+  <div class="yt-grid">
+
+    <a class="yt-card" href="https://www.youtube.com/playlist?list=PL4cUxeGkcC9gcy9lrvMJ75z9maRw4byYp" target="_blank">
+      <div class="yt-thumb" style="background:linear-gradient(135deg,#1a1a2e,#e63946);">
+        <span>🟠</span>
+        <div class="yt-play"><i class="fab fa-youtube"></i></div>
+      </div>
+      <div class="yt-info">
+        <div class="yt-channel">The Net Ninja</div>
+        <div class="yt-title">Complete HTML & CSS Course for Beginners</div>
+        <div class="yt-meta">🎬 40+ videos &nbsp;·&nbsp; ⭐ 4.9</div>
+      </div>
+    </a>
+
+    <a class="yt-card" href="https://www.youtube.com/playlist?list=PLsyeobzWxl7rrvgG7MLNIMSTzVCDZZcT4" target="_blank">
+      <div class="yt-thumb" style="background:linear-gradient(135deg,#1a1a2e,#f7b731);">
+        <span>🐍</span>
+        <div class="yt-play"><i class="fab fa-youtube"></i></div>
+      </div>
+      <div class="yt-info">
+        <div class="yt-channel">Telusko</div>
+        <div class="yt-title">Python Full Course for Beginners (Hindi)</div>
+        <div class="yt-meta">🎬 100+ videos &nbsp;·&nbsp; ⭐ 4.8</div>
+      </div>
+    </a>
+
+    <a class="yt-card" href="https://www.youtube.com/playlist?list=PLu0W_9lII9ahR1blWXxgSlL4y9iQBnLpR" target="_blank">
+      <div class="yt-thumb" style="background:linear-gradient(135deg,#1a1a2e,#6c63ff);">
+        <span>⚛️</span>
+        <div class="yt-play"><i class="fab fa-youtube"></i></div>
+      </div>
+      <div class="yt-info">
+        <div class="yt-channel">CodeWithHarry</div>
+        <div class="yt-title">React JS Full Course (Hindi)</div>
+        <div class="yt-meta">🎬 50+ videos &nbsp;·&nbsp; ⭐ 4.9</div>
+      </div>
+    </a>
+
+    <a class="yt-card" href="https://www.youtube.com/playlist?list=PLgH5QX0i9K3oAZUB2QXR-dZac0varDqnm" target="_blank">
+      <div class="yt-thumb" style="background:linear-gradient(135deg,#1a1a2e,#43e97b);">
+        <span>🗄️</span>
+        <div class="yt-play"><i class="fab fa-youtube"></i></div>
+      </div>
+      <div class="yt-info">
+        <div class="yt-channel">kudvenkat</div>
+        <div class="yt-title">SQL Server Tutorial for Beginners</div>
+        <div class="yt-meta">🎬 60+ videos &nbsp;·&nbsp; ⭐ 4.8</div>
+      </div>
+    </a>
+
+    <a class="yt-card" href="https://www.youtube.com/playlist?list=PLsyeobzWxl7poL9JTVyndKe62ieoN-MZ3" target="_blank">
+      <div class="yt-thumb" style="background:linear-gradient(135deg,#1a1a2e,#ff6584);">
+        <span>🔧</span>
+        <div class="yt-play"><i class="fab fa-youtube"></i></div>
+      </div>
+      <div class="yt-info">
+        <div class="yt-channel">Telusko</div>
+        <div class="yt-title">Flask Python Web Framework Tutorial</div>
+        <div class="yt-meta">🎬 30+ videos &nbsp;·&nbsp; ⭐ 4.7</div>
+      </div>
+    </a>
+
+    <a class="yt-card" href="https://www.youtube.com/c/freecodecamp" target="_blank">
+      <div class="yt-thumb" style="background:linear-gradient(135deg,#1a1a2e,#0a3d62);">
+        <span>🆓</span>
+        <div class="yt-play"><i class="fab fa-youtube"></i></div>
+      </div>
+      <div class="yt-info">
+        <div class="yt-channel">freeCodeCamp</div>
+        <div class="yt-title">Full Stack Development — Complete Bootcamp</div>
+        <div class="yt-meta">🎬 200+ videos &nbsp;·&nbsp; ⭐ 4.9</div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <a href="#courses">Courses</a>
+    <a href="#resources">Resources</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#videos">Videos</a>
+    <a href="https://github.com" target="_blank">GitHub</a>
+  </div>
+  <p>Built with ❤️ as a resume project &nbsp;·&nbsp; LearnHub © 2025 &nbsp;·&nbsp; <a href="#">Privacy</a></p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="modalTitle"></div>
+        <div style="margin-top:0.5rem;" id="modalTags"></div>
+      </div>
+      <button class="modal-close" onclick="closeModalDirect()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i class="fas fa-check-circle"></i>
+  <span id="toastMsg">Enrolled successfully!</span>
+</div>
+
+<script>
+const enrolled = new Set();
+
+const courses = [
+  {
+    id: 1, category: 'web',
+    emoji: '🌐', bg: 'linear-gradient(135deg,#1a1a2e,#6c63ff)',
+    title: 'Complete HTML, CSS & Bootstrap',
+    desc: 'Master modern web layouts, Flexbox, Grid, and Bootstrap 5 with hands-on projects.',
+    tags: ['Free', 'Beginner'],
+    rating: 4.8, students: '12.4k', duration: '28 hrs',
+    lessons: [
+      { icon: 'fa-play-circle', title: 'Introduction to HTML5', dur: '18 min', link: 'https://www.w3schools.com/html/' },
+      { icon: 'fa-play-circle', title: 'CSS Basics & Selectors', dur: '22 min', link: 'https://www.w3schools.com/css/' },
+      { icon: 'fa-play-circle', title: 'Flexbox & Grid Layout', dur: '35 min', link: 'https://css-tricks.com/snippets/css/a-guide-to-flexbox/' },
+      { icon: 'fa-play-circle', title: 'Bootstrap 5 Components', dur: '40 min', link: 'https://getbootstrap.com/docs/5.3/getting-started/introduction/' },
+      { icon: 'fa-file-code', title: 'Responsive Portfolio Project', dur: '1 hr', link: 'https://www.youtube.com/watch?v=_xkSvufmjEs' },
+    ],
+    resources: [
+      { label: 'W3Schools HTML Reference', url: 'https://www.w3schools.com/html/default.asp' },
+      { label: 'MDN CSS Documentation', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS' },
+      { label: 'Bootstrap 5 Official Docs', url: 'https://getbootstrap.com/docs/' },
+    ]
+  },
+  {
+    id: 2, category: 'python',
+    emoji: '🐍', bg: 'linear-gradient(135deg,#1a1a2e,#f7b731)',
+    title: 'Python for Web Development (Flask)',
+    desc: 'Use your Python skills to build full REST APIs and web apps using Flask framework.',
+    tags: ['Hot', 'Intermediate'],
+    rating: 4.9, students: '9.2k', duration: '32 hrs',
+    lessons: [
+      { icon: 'fa-play-circle', title: 'Flask Setup & First App', dur: '20 min', link: 'https://flask.palletsprojects.com/en/3.0.x/quickstart/' },
+      { icon: 'fa-play-circle', title: 'Routes, Templates & Jinja2', dur: '30 min', link: 'https://jinja.palletsprojects.com/en/3.1.x/' },
+      { icon: 'fa-play-circle', title: 'REST APIs with Flask', dur: '45 min', link: 'https://www.youtube.com/watch?v=GMppyAPbLYk' },
+      { icon: 'fa-play-circle', title: 'SQLAlchemy ORM & DB', dur: '50 min', link: 'https://docs.sqlalchemy.org/en/14/orm/quickstart.html' },
+      { icon: 'fa-file-code', title: 'Build a Task Manager App', dur: '1.5 hr', link: 'https://www.youtube.com/watch?v=Z1RJmh_OqeA' },
+    ],
+    resources: [
+      { label: 'Flask Official Docs', url: 'https://flask.palletsprojects.com/' },
+      { label: 'Python 3 Docs', url: 'https://docs.python.org/3/' },
+      { label: 'Real Python Tutorials', url: 'https://realpython.com/flask-by-example-part-1-project-setup/' },
+    ]
+  },
+  {
+    id: 3, category: 'data',
+    emoji: '📊', bg: 'linear-gradient(135deg,#1a1a2e,#43e97b)',
+    title: 'Data Science with NumPy, Pandas & Matplotlib',
+    desc: 'Leverage your existing Python data libraries for real-world analysis and visualization.',
+    tags: ['Free', 'Intermediate'],
+    rating: 4.7, students: '8.1k', duration: '24 hrs',
+    lessons: [
+      { icon: 'fa-play-circle', title: 'NumPy Arrays & Operations', dur: '25 min', link: 'https://numpy.org/doc/stable/user/quickstart.html' },
+      { icon: 'fa-play-circle', title: 'Pandas DataFrames', dur: '40 min', link: 'https://pandas.pydata.org/docs/getting_started/intro_tutorials/' },
+      { icon: 'fa-play-circle', title: 'Matplotlib Visualizations', dur: '35 min', link: 'https://matplotlib.org/stable/tutorials/index.html' },
+      { icon: 'fa-play-circle', title: 'EDA on Real Datasets', dur: '1 hr', link: 'https://www.kaggle.com/learn/pandas' },
+      { icon: 'fa-file-code', title: 'Data Dashboard Project', dur: '2 hr', link: 'https://www.youtube.com/watch?v=r-uOLxNrNk8' },
+    ],
+    resources: [
+      { label: 'NumPy Official Docs', url: 'https://numpy.org/doc/stable/' },
+      { label: 'Pandas Docs', url: 'https://pandas.pydata.org/docs/' },
+      { label: 'Kaggle Free Courses', url: 'https://www.kaggle.com/learn' },
+    ]
+  },
+  {
+    id: 4, category: 'sql',
+    emoji: '🗄️', bg: 'linear-gradient(135deg,#1a1a2e,#ff6584)',
+    title: 'SQL & Database Design Masterclass',
+    desc: 'Go beyond basics — joins, indexing, stored procedures, and database design patterns.',
+    tags: ['Free', 'Intermediate'],
+    rating: 4.8, students: '11k', duration: '20 hrs',
+    lessons: [
+      { icon: 'fa-play-circle', title: 'SQL Joins & Subqueries', dur: '30 min', link: 'https://www.w3schools.com/sql/sql_join.asp' },
+      { icon: 'fa-play-circle', title: 'Database Normalization', dur: '25 min', link: 'https://www.geeksforgeeks.org/normal-forms-in-dbms/' },
+      { icon: 'fa-play-circle', title: 'Indexes & Query Optimization', dur: '35 min', link: 'https://use-the-index-luke.com/' },
+      { icon: 'fa-play-circle', title: 'PostgreSQL Hands-On', dur: '45 min', link: 'https://www.postgresqltutorial.com/' },
+      { icon: 'fa-file-code', title: 'Design a College DB Schema', dur: '1 hr', link: 'https://www.youtube.com/watch?v=qw--VYLpxG4' },
+    ],
+    resources: [
+      { label: 'W3Schools SQL', url: 'https://www.w3schools.com/sql/' },
+      { label: 'PostgreSQL Tutorial', url: 'https://www.postgresqltutorial.com/' },
+      { label: 'SQLZoo Practice', url: 'https://sqlzoo.net/' },
+    ]
+  },
+  {
+    id: 5, category: 'dsa',
+    emoji: '⚡', bg: 'linear-gradient(135deg,#1a1a2e,#a855f7)',
+    title: 'DSA with Python — Interview Prep',
+    desc: 'Arrays, LinkedLists, Trees, Graphs, DP — crack coding interviews at top companies.',
+    tags: ['Hot'],
+    rating: 4.9, students: '21k', duration: '60 hrs',
+    lessons: [
+      { icon: 'fa-play-circle', title: 'Arrays & Two Pointers', dur: '40 min', link: 'https://leetcode.com/explore/learn/card/fun-with-arrays/' },
+      { icon: 'fa-play-circle', title: 'Linked Lists', dur: '35 min', link: 'https://www.geeksforgeeks.org/data-structures/linked-list/' },
+      { icon: 'fa-play-circle', title: 'Trees & Binary Search Trees', dur: '50 min', link: 'https://www.geeksforgeeks.org/binary-tree-data-structure/' },
+      { icon: 'fa-play-circle', title: 'Dynamic Programming', dur: '1.5 hr', link: 'https://www.geeksforgeeks.org/dynamic-programming/' },
+      { icon: 'fa-file-code', title: 'Mock Interview — 20 Problems', dur: '3 hr', link: 'https://neetcode.io/' },
+    ],
+    resources: [
+      { label: 'LeetCode Practice', url: 'https://leetcode.com/problemset/' },
+      { label: 'NeetCode Roadmap', url: 'https://neetcode.io/roadmap' },
+      { label: 'GeeksForGeeks DSA', url: 'https://www.geeksforgeeks.org/data-structures/' },
+    ]
+  },
+  {
+    id: 6, category: 'web',
+    emoji: '⚛️', bg: 'linear-gradient(135deg,#1a1a2e,#0ea5e9)',
+    title: 'React JS — From Zero to Projects',
+    desc: 'Build real-world SPAs with React hooks, context API, routing, and API integration.',
+    tags: ['Hot', 'Intermediate'],
+    rating: 4.8, students: '14.5k', duration: '40 hrs',
+    lessons: [
+      { icon: 'fa-play-circle', title: 'Components & JSX', dur: '25 min', link: 'https://react.dev/learn' },
+      { icon: 'fa-play-circle', title: 'useState & useEffect', dur: '35 min', link: 'https://react.dev/reference/react/useState' },
+      { icon: 'fa-play-circle', title: 'React Router v6', dur: '30 min', link: 'https://reactrouter.com/en/main' },
+      { icon: 'fa-play-circle', title: 'Fetch APIs with Axios', dur: '25 min', link: 'https://axios-http.com/docs/intro' },
+      { icon: 'fa-file-code', title: 'Build a Full-Stack Blog App', dur: '3 hr', link: 'https://www.youtube.com/watch?v=b9eMGE7QtTk' },
+    ],
+    resources: [
+      { label: 'React Official Docs', url: 'https://react.dev' },
+      { label: 'React Router Docs', url: 'https://reactrouter.com/en/main' },
+      { label: 'CodeWithHarry React (Hindi)', url: 'https://www.youtube.com/playlist?list=PLu0W_9lII9ahR1blWXxgSlL4y9iQBnLpR' },
+    ]
+  },
+];
+
+let activeCategory = 'all';
+
+function renderCourses(list) {
+  const grid = document.getElementById('courseGrid');
+  grid.innerHTML = '';
+  list.forEach((c, i) => {
+    const isEnrolled = enrolled.has(c.id);
+    const tagsHtml = c.tags.map(t => {
+      const cls = t === 'Free' ? 'free' : t === 'Hot' ? 'hot' : '';
+      return `<span class="tag ${cls}">${t}</span>`;
+    }).join('');
+    grid.innerHTML += `
+      <div class="course-card" style="animation-delay:${i*0.07}s" onclick="openModal(${c.id})">
+        <div class="course-thumb" style="background:${c.bg}">
+          ${c.emoji}
+          <div class="course-thumb-overlay">
+            <button class="play-btn" onclick="event.stopPropagation();openModal(${c.id})">
+              <i class="fas fa-play"></i>
+            </button>
+          </div>
+        </div>
+        <div class="course-body">
+          <div class="course-tags">${tagsHtml}${isEnrolled ? '<span class="enrolled-badge"><i class="fas fa-check"></i> Enrolled</span>' : ''}</div>
+          <div class="course-title">${c.title}</div>
+          <div class="course-desc">${c.desc}</div>
+          <div class="course-meta">
+            <span><i class="fas fa-star stars"></i> ${c.rating}</span>
+            <span><i class="fas fa-users"></i> ${c.students}</span>
+            <span><i class="fas fa-clock"></i> ${c.duration}</span>
+          </div>
+          <button class="btn-enroll" onclick="event.stopPropagation();enrollCourse(${c.id},this)">
+            ${isEnrolled ? '✅ Enrolled — View Course' : 'Enroll for Free'}
+          </button>
+        </div>
+      </div>`;
+  });
+}
+
+function filterTab(el, cat) {
+  activeCategory = cat;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  applyFilters();
+}
+
+function filterCourses() { applyFilters(); }
+
+function applyFilters() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const filtered = courses.filter(c => {
+    const matchCat = activeCategory === 'all' || c.category === activeCategory;
+    const matchQ = !q || c.title.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+  renderCourses(filtered);
+}
+
+function enrollCourse(id, btn) {
+  enrolled.add(id);
+  btn.innerHTML = '✅ Enrolled — View Course';
+  btn.style.background = 'rgba(67,233,123,0.1)';
+  btn.style.color = 'var(--accent3)';
+  btn.style.borderColor = 'rgba(67,233,123,0.3)';
+  showToast('You\'re enrolled! Start learning now 🎉');
+  applyFilters();
+}
+
+function openModal(id) {
+  const c = courses.find(x => x.id === id);
+  document.getElementById('modalTitle').textContent = c.title;
+  document.getElementById('modalTags').innerHTML = c.tags.map(t => {
+    const cls = t === 'Free' ? 'free' : t === 'Hot' ? 'hot' : '';
+    return `<span class="tag ${cls}">${t}</span>`;
+  }).join(' ') + ` <span class="tag"><i class="fas fa-star" style="color:#fbbf24"></i> ${c.rating}</span>`;
+
+  const lessonsHtml = c.lessons.map(l =>
+    `<a class="lesson-item" href="${l.link}" target="_blank">
+      <i class="fas ${l.icon} lesson-icon"></i>
+      ${l.title}
+      <span class="lesson-duration"><i class="fas fa-clock"></i> ${l.dur}</span>
+    </a>`
+  ).join('');
+
+  const resourcesHtml = c.resources.map(r =>
+    `<a class="lesson-item" href="${r.url}" target="_blank">
+      <i class="fas fa-external-link-alt lesson-icon"></i>
+      ${r.label}
+    </a>`
+  ).join('');
+
+  document.getElementById('modalBody').innerHTML = `
+    <div class="modal-thumb" style="background:${c.bg}">${c.emoji}</div>
+    <p style="color:var(--muted);font-size:0.9rem;margin-bottom:1.5rem;line-height:1.6">${c.desc}</p>
+    <div class="modal-section">
+      <h4><i class="fas fa-list-ol"></i> Course Lessons</h4>
+      <ul class="lesson-list">${lessonsHtml}</ul>
+    </div>
+    <div class="modal-section">
+      <h4><i class="fas fa-link"></i> Study Resources</h4>
+      <ul class="lesson-list">${resourcesHtml}</ul>
+    </div>
+    <button class="btn btn-primary" style="width:100%;padding:0.8rem;font-size:1rem;border-radius:10px"
+      onclick="enrollCourse(${c.id},this);closeModalDirect()">
+      ${enrolled.has(c.id) ? '✅ Already Enrolled' : '🚀 Enroll for Free'}
+    </button>`;
+
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+function scrollTo(hash) {
+  document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' });
+}
+
+// Init
+renderCourses(courses);
+</script>
+</body>
+</html>
